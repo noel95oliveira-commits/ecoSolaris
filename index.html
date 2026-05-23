@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSolaris - Energia Inteligente para o Futuro</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981', /* Emerald */
+                            600: '#059669',
+                            700: '#047857',
+                            solar: '#f59e0b', /* Amber */
+                            'solar-dark': '#d97706',
+                            dark: '#0f172a', /* Slate 900 */
+                            card: '#1e293b' /* Slate 800 */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f1f5f9;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+        }
+        .glassmorphism {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #34d399 0%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-border {
+            position: relative;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #10b981, #f59e0b);
+            padding: 2px;
+        }
+        .gradient-border-inner {
+            background: #1e293b;
+            border-radius: calc(1rem - 2px);
+        }
+        /* Animações do Mascote Solito */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+            100% { transform: scale(0.95); opacity: 0.5; }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .solito-eye {
+            transform-origin: center;
+            animation: blink 4s infinite;
+        }
+        .tab-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Visual uniform badge overlay */
+        .uniform-badge {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 glassmorphism border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo da EcoSolaris -->
+            <a href="#" onclick="switchTab('home')" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-brand-solar flex items-center justify-center shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                    <!-- Mini Solito Icon -->
+                    <svg viewBox="0 0 100 100" class="w-7 h-7">
+                        <circle cx="50" cy="50" r="30" fill="#f59e0b" />
+                        <rect x="35" y="45" width="10" height="15" rx="5" fill="#1e293b" />
+                        <rect x="55" y="45" width="10" height="15" rx="5" fill="#1e293b" />
+                        <path d="M40 70 Q50 80 60 70" stroke="#1e293b" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <circle cx="50" cy="15" r="6" fill="#10b981" />
+                        <line x1="50" y1="20" x2="50" y2="30" stroke="#10b981" stroke-width="4" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xl font-bold font-display tracking-tight text-white group-hover:text-brand-500 transition-colors">Eco<span class="text-brand-solar">Solaris</span></span>
+                    <span class="block text-[10px] text-slate-400 tracking-wider uppercase font-semibold">Smart Energy</span>
+                </div>
+            </a>
+
+            <!-- Navegação Desktop -->
+            <nav class="hidden md:flex space-x-1 lg:space-x-2">
+                <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition-all">Início</button>
+                <button onclick="switchTab('portfolio')" id="nav-portfolio" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition-all">Sistemas Solares</button>
+                <button onclick="switchTab('simulador')" id="nav-simulador" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition-all">Simulador ROI</button>
+                <button onclick="switchTab('sobre')" id="nav-sobre" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition-all">Sobre Nós</button>
+                <button onclick="switchTab('equipe')" id="nav-equipe" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition-all">Nossa Equipe</button>
+                <button onclick="switchTab('carreiras')" id="nav-carreiras" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition-all">Trabalhe Conosco</button>
+            </nav>
+
+            <!-- CTA Header -->
+            <div class="hidden md:flex items-center">
+                <button onclick="switchTab('simulador')" class="bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-slate-950 font-semibold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-brand-500/20 hover:shadow-brand-500/30 transition-all duration-300 hover:-translate-y-0.5">
+                    <i class="fa-solid fa-calculator mr-2"></i>Simular Projeto
+                </button>
+            </div>
+
+            <!-- Botão Menu Mobile -->
+            <div class="md:hidden">
+                <button id="mobile-menu-btn" class="text-slate-400 hover:text-white focus:outline-none p-2 rounded-lg hover:bg-slate-800/50 transition-colors">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Lateral Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden glassmorphism border-b border-slate-800 absolute top-20 left-0 w-full px-4 py-6 space-y-3 animate-fade-in">
+            <button onclick="switchTab('home'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/60 transition-colors"><i class="fa-solid fa-house mr-3 text-brand-500"></i>Início</button>
+            <button onclick="switchTab('portfolio'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/60 transition-colors"><i class="fa-solid fa-solar-panel mr-3 text-brand-500"></i>Sistemas Solares</button>
+            <button onclick="switchTab('simulador'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/60 transition-colors"><i class="fa-solid fa-calculator mr-3 text-brand-solar"></i>Simulador ROI</button>
+            <button onclick="switchTab('sobre'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/60 transition-colors"><i class="fa-solid fa-circle-info mr-3 text-brand-500"></i>Sobre Nós</button>
+            <button onclick="switchTab('equipe'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/60 transition-colors"><i class="fa-solid fa-users mr-3 text-brand-500"></i>Nossa Equipe</button>
+            <button onclick="switchTab('carreiras'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/60 transition-colors"><i class="fa-solid fa-briefcase mr-3 text-brand-500"></i>Trabalhe Conosco</button>
+            <div class="pt-4 border-t border-slate-800/60">
+                <button onclick="switchTab('simulador'); toggleMobileMenu();" class="w-full bg-gradient-to-r from-brand-500 to-brand-solar text-slate-950 font-bold py-3 rounded-xl text-center block shadow-lg">
+                    <i class="fa-solid fa-circle-dollar-to-slot mr-2"></i>Simular Orçamento Grátis
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTAINER DAS PÁGINAS (SPA) -->
+    <main class="flex-grow">
+
+        <!-- ============================================== -->
+        <!-- PÁGINA 1: HOMEPAGE (INÍCIO) -->
+        <section id="tab-home" class="tab-content py-12 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Hero Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
+                <!-- Conteúdo Hero Left -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-brand-500/10 border border-brand-500/30 text-brand-500 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                        <span>Soluções Fotovoltaicas de Próxima Geração</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display leading-tight text-white">
+                        Sua conta de energia próxima de <span class="gradient-text">Zero</span> com a ajuda do <span class="text-brand-solar font-bold">Solito</span>!
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        A EcoSolaris combina hardware solar de altíssima eficiência, inteligência artificial IoT de monitoramento e a assessoria inteligente do nosso mascote digital, Solito, para transformar o sol na sua maior fonte de economia.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4 pt-4">
+                        <button onclick="switchTab('simulador')" class="w-full sm:w-auto bg-gradient-to-r from-brand-500 to-brand-solar hover:from-brand-600 hover:to-brand-solar-dark text-slate-950 font-bold px-8 py-4 rounded-xl shadow-xl shadow-brand-500/20 hover:shadow-brand-solar/30 transition-all duration-300 text-base hover:-translate-y-1">
+                            <i class="fa-solid fa-calculator mr-2"></i>Fazer Simulação Online
+                        </button>
+                        <button onclick="switchTab('portfolio')" class="w-full sm:w-auto bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 text-white font-medium px-8 py-4 rounded-xl transition-all duration-300 text-base">
+                            Conhecer Sistemas
+                        </button>
+                    </div>
+
+                    <!-- Indicadores Rápidos -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-800/80 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-bold font-display text-white">95%</span>
+                            <span class="block text-xs text-slate-400">Redução de Conta</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-bold font-display text-white">4.8</span>
+                            <span class="block text-xs text-slate-400">Avaliação Média</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-bold font-display text-white">10k+</span>
+                            <span class="block text-xs text-slate-400">Mascotes Ativos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mascot Visual Area Right -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+                    <!-- Glow de Fundo -->
+                    <div class="absolute w-72 h-72 rounded-full bg-brand-solar/10 blur-3xl -z-10"></div>
+                    <div class="absolute w-60 h-60 rounded-full bg-brand-500/10 blur-3xl -z-10 translate-x-12 translate-y-12"></div>
+
+                    <!-- Solito Mascote Interativo SVG -->
+                    <div class="w-72 sm:w-80 h-auto animate-float drop-shadow-[0_15px_30px_rgba(245,158,11,0.25)]">
+                        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Coroa Solar Traseira (Brilho do Mascote) -->
+                            <g fill="#f59e0b" opacity="0.15">
+                                <circle cx="200" cy="200" r="140" />
+                                <circle cx="200" cy="200" r="160" stroke="#f59e0b" stroke-width="2" stroke-dasharray="8 8" fill="none" class="animate-spin" style="animation-duration: 40s;" />
+                            </g>
+                            
+                            <!-- Corpo Principal -->
+                            <path d="M200,60 C290,60 310,180 310,240 C310,310 260,340 200,340 C140,340 90,310 90,240 C90,180 110,60 200,60 Z" fill="url(#solito-gradient)" />
+                            
+                            <!-- Padrão Grid Solar no Corpo -->
+                            <path d="M120,200 Q200,240 280,200 M110,230 Q200,270 290,230 M115,260 Q200,305 285,260" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.3" fill="none" />
+                            <path d="M200,60 L200,340" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.3" fill="none" />
+                            
+                            <!-- Headset Metálico -->
+                            <path d="M120,160 Q200,100 280,160" stroke="#94a3b8" stroke-width="12" fill="none" stroke-linecap="round" />
+                            <circle cx="115" cy="165" r="14" fill="#64748b" />
+                            <circle cx="285" cy="165" r="14" fill="#64748b" />
+                            
+                            <!-- Antena Solar -->
+                            <line x1="200" y1="110" x2="200" y2="40" stroke="#64748b" stroke-width="8" stroke-linecap="round" />
+                            <circle cx="200" cy="30" r="12" fill="#10b981" />
+                            <circle cx="200" cy="30" r="20" stroke="#10b981" stroke-width="2" fill="none" class="animate-pulse" />
+
+                            <!-- Viseira Tecnológica Digital -->
+                            <rect x="130" y="160" width="140" height="70" rx="35" fill="#0f172a" stroke="#475569" stroke-width="4" />
+                            
+                            <!-- Olhos de LED Azuis Animados -->
+                            <g class="solito-eye" fill="#06b6d4">
+                                <ellipse cx="170" cy="195" rx="14" ry="14" />
+                                <ellipse cx="230" cy="195" rx="14" ry="14" />
+                                <circle cx="174" cy="191" r="5" fill="#ffffff" />
+                                <circle cx="234" cy="191" r="5" fill="#ffffff" />
+                            </g>
+                            
+                            <!-- Boca Feliz -->
+                            <path d="M185,215 Q200,225 215,215" stroke="#06b6d4" stroke-width="4" fill="none" stroke-linecap="round" />
+
+                            <!-- Bochechas Coradas -->
+                            <circle cx="150" cy="215" r="8" fill="#ef4444" opacity="0.4" />
+                            <circle cx="250" cy="215" r="8" fill="#ef4444" opacity="0.4" />
+
+                            <!-- Bracinhos -->
+                            <g transform="translate(60, 220) rotate(-15)">
+                                <rect x="0" y="0" width="45" height="25" rx="6" fill="#475569" />
+                                <rect x="5" y="4" width="35" height="17" rx="3" fill="#f59e0b" />
+                            </g>
+                            <g transform="translate(295, 210) rotate(15)">
+                                <rect x="0" y="0" width="45" height="25" rx="6" fill="#475569" />
+                                <rect x="5" y="4" width="35" height="17" rx="3" fill="#f59e0b" />
+                            </g>
+
+                            <defs>
+                                <linearGradient id="solito-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fbbf24" />
+                                    <stop offset="100%" stop-color="#d97706" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <!-- Balão de Diálogo do Solito -->
+                    <div class="mt-6 glassmorphism p-4 rounded-2xl border border-slate-700/50 max-w-sm text-center shadow-lg relative">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-[#1e293b] rotate-45 border-l border-t border-slate-700/50"></div>
+                        <p class="text-sm text-slate-200 leading-relaxed font-medium">
+                            "Olá, humano inteligente! Eu sou o <span class="text-brand-solar font-bold">Solito</span>. Meu trabalho é ajudar a reter a energia do sol e reduzir sua conta. Vamos fazer as contas de quanto você pode poupar?"
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diferenciais da EcoSolaris -->
+            <div class="mb-24">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand-500 font-semibold tracking-wider text-sm uppercase">Diferencial Exclusivo</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold font-display text-white mt-2">Por que escolher a tecnologia EcoSolaris?</h2>
+                    <p class="text-slate-400 mt-4 text-base">Unimos o que há de melhor em engenharia solar com automação inteligente para proporcionar uma experiência livre de dores de cabeça.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="glassmorphism p-8 rounded-3xl relative overflow-hidden group hover:border-brand-500/40 transition-all duration-300">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-brand-500"></div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 flex items-center justify-center text-brand-500 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-solar-panel"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Painéis Smart Silicon</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Nossos painéis fotovoltaicos possuem tecnologia monocristalina N-Type com eficiência recorde de 22.8%, gerando mais energia mesmo em dias nublados ou chuvosos.
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="glassmorphism p-8 rounded-3xl relative overflow-hidden group hover:border-brand-solar/40 transition-all duration-300">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-brand-solar"></div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-solar/10 flex items-center justify-center text-brand-solar text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Mascote Assistente I.A.</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            O Solito monitora seu consumo em tempo real através do nosso aplicativo, avisando se houver sujeira nas placas, sombreamento ou se for a hora de recarregar seu veículo elétrico.
+                        </p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="glassmorphism p-8 rounded-3xl relative overflow-hidden group hover:border-brand-500/40 transition-all duration-300">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-emerald-500"></div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Garantia Blindada 30 Anos</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Oferecemos garantia estendida de geração e suporte técnico vitalício direto da fábrica. Seus investimentos protegidos por três décadas com máxima segurança.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Interno com Solito -->
+            <div class="bg-gradient-to-r from-slate-900 to-slate-800 border border-slate-700/50 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="space-y-4 max-w-xl text-center md:text-left">
+                    <h3 class="text-2xl md:text-3xl font-bold text-white">Pronto para economizar até 95% na conta de luz?</h3>
+                    <p class="text-slate-400 text-sm md:text-base">
+                        Simule um projeto customizado para a sua casa ou empresa em menos de 1 minuto e obtenha um relatório completo do seu ROI energético.
+                    </p>
+                </div>
+                <div>
+                    <button onclick="switchTab('simulador')" class="bg-brand-500 hover:bg-brand-600 text-slate-950 font-bold px-8 py-4 rounded-2xl text-base shadow-lg shadow-brand-500/20 hover:scale-105 transition-all w-full md:w-auto text-center whitespace-nowrap">
+                        <i class="fa-solid fa-chart-line mr-2"></i>Calcular Economia Real
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- PÁGINA 2: PORTFÓLIO DE PRODUTOS/SERVIÇOS -->
+        <section id="tab-portfolio" class="tab-content py-12 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 hidden">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-solar font-semibold tracking-wider text-sm uppercase">Portfólio de Soluções</span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-display text-white mt-2">Tecnologia de Ponta Sob Medida</h2>
+                <p class="text-slate-400 mt-4 text-sm sm:text-base">Selecione e filtre as melhores soluções de geração e armazenamento solar do mercado.</p>
+            </div>
+
+            <!-- Filtros de Categoria -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button onclick="filterProducts('todos')" id="filter-todos" class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-brand-500 text-slate-950">Todos</button>
+                <button onclick="filterProducts('residencial')" id="filter-residencial" class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-slate-800 text-slate-300 hover:bg-slate-700">Residencial</button>
+                <button onclick="filterProducts('comercial')" id="filter-comercial" class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-slate-800 text-slate-300 hover:bg-slate-700">Comercial</button>
+                <button onclick="filterProducts('baterias')" id="filter-baterias" class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-slate-800 text-slate-300 hover:bg-slate-700">Baterias & Backup</button>
+                <button onclick="filterProducts('servicos')" id="filter-servicos" class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-slate-800 text-slate-300 hover:bg-slate-700">Serviços</button>
+            </div>
+
+            <!-- Grid de Produtos -->
+            <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Produto 1 -->
+                <div class="product-card glassmorphism rounded-3xl overflow-hidden flex flex-col group hover:border-brand-500/30 transition-all duration-300 hover:-translate-y-1" data-category="residencial">
+                    <div class="h-48 bg-slate-800 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=400&q=80" alt="EcoSolar Start" onerror="this.src='https://placehold.co/400x300/10b981/111827?text=SolarIS+Residencial'" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+                        <span class="absolute top-4 left-4 z-20 bg-brand-500/20 border border-brand-500/30 text-brand-500 text-xs font-semibold px-3 py-1 rounded-full">Residencial</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold text-white group-hover:text-brand-500 transition-colors">SolarIS Residencial Start</h3>
+                            <p class="text-slate-400 text-xs line-clamp-3">Ideal para residências de médio porte. Sistema com 6 painéis de alta eficiência e inversor otimizado com monitoramento do Solito.</p>
+                        </div>
+                        <div class="pt-6 border-t border-slate-800/80 mt-6 flex items-center justify-between">
+                            <div>
+                                <span class="block text-slate-400 text-[10px] uppercase font-bold">Investimento Estimado</span>
+                                <span class="text-lg font-bold text-brand-solar">R$ 14.900</span>
+                            </div>
+                            <button onclick="prefillCalculator(14900, 'residencial', 150)" class="w-10 h-10 rounded-xl bg-brand-500/10 hover:bg-brand-500 text-brand-500 hover:text-slate-950 flex items-center justify-center transition-all shadow-md">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="product-card glassmorphism rounded-3xl overflow-hidden flex flex-col group hover:border-brand-500/30 transition-all duration-300 hover:-translate-y-1" data-category="residencial">
+                    <div class="h-48 bg-slate-800 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=400&q=80" alt="EcoSolar Premium" onerror="this.src='https://placehold.co/400x300/10b981/111827?text=SolarIS+Premium'" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+                        <span class="absolute top-4 left-4 z-20 bg-brand-500/20 border border-brand-500/30 text-brand-500 text-xs font-semibold px-3 py-1 rounded-full">Residencial</span>
+                        <span class="absolute top-4 right-4 z-20 bg-brand-solar text-slate-950 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Mais Vendido</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold text-white group-hover:text-brand-500 transition-colors">SolarIS Premium Power</h3>
+                            <p class="text-slate-400 text-xs line-clamp-3">Kit completo de 12 painéis com microinversores independentes. Oferece tolerância máxima a sombras e o dobro de geração líquida.</p>
+                        </div>
+                        <div class="pt-6 border-t border-slate-800/80 mt-6 flex items-center justify-between">
+                            <div>
+                                <span class="block text-slate-400 text-[10px] uppercase font-bold">Investimento Estimado</span>
+                                <span class="text-lg font-bold text-brand-solar">R$ 25.400</span>
+                            </div>
+                            <button onclick="prefillCalculator(25400, 'residencial', 250)" class="w-10 h-10 rounded-xl bg-brand-500/10 hover:bg-brand-500 text-brand-500 hover:text-slate-950 flex items-center justify-center transition-all shadow-md">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 3 -->
+                <div class="product-card glassmorphism rounded-3xl overflow-hidden flex flex-col group hover:border-brand-500/30 transition-all duration-300 hover:-translate-y-1" data-category="comercial">
+                    <div class="h-48 bg-slate-800 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1559302915-74298174705e?auto=format&fit=crop&w=400&q=80" alt="EcoSolar Business" onerror="this.src='https://placehold.co/400x300/10b981/111827?text=SolarIS+Business'" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+                        <span class="absolute top-4 left-4 z-20 bg-brand-solar/20 border border-brand-solar/30 text-brand-solar text-xs font-semibold px-3 py-1 rounded-full">Comercial</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold text-white group-hover:text-brand-500 transition-colors">SolarIS Business Grid</h3>
+                            <p class="text-slate-400 text-xs line-clamp-3">Desenvolvido para comércios e escritórios. Redução expressiva no horário de pico. Inclui painéis bifaciais que aproveitam reflexos do telhado.</p>
+                        </div>
+                        <div class="pt-6 border-t border-slate-800/80 mt-6 flex items-center justify-between">
+                            <div>
+                                <span class="block text-slate-400 text-[10px] uppercase font-bold">Investimento Estimado</span>
+                                <span class="text-lg font-bold text-brand-solar">R$ 49.900</span>
+                            </div>
+                            <button onclick="prefillCalculator(49900, 'comercial', 500)" class="w-10 h-10 rounded-xl bg-brand-500/10 hover:bg-brand-500 text-brand-500 hover:text-slate-950 flex items-center justify-center transition-all shadow-md">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 4 -->
+                <div class="product-card glassmorphism rounded-3xl overflow-hidden flex flex-col group hover:border-brand-500/30 transition-all duration-300 hover:-translate-y-1" data-category="comercial">
+                    <div class="h-48 bg-slate-800 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1548613053-22003a8a06de?auto=format&fit=crop&w=400&q=80" alt="EcoSolar Industrial" onerror="this.src='https://placehold.co/400x300/10b981/111827?text=SolarIS+Industrial'" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+                        <span class="absolute top-4 left-4 z-20 bg-brand-solar/20 border border-brand-solar/30 text-brand-solar text-xs font-semibold px-3 py-1 rounded-full">Comercial</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold text-white group-hover:text-brand-500 transition-colors">SolarIS Enterprise Mega</h3>
+                            <p class="text-slate-400 text-xs line-clamp-3">Sistema de escala industrial com subestações acopladas. Estrutura ultra-reforçada e monitoramento remoto de ponta 24 horas.</p>
+                        </div>
+                        <div class="pt-6 border-t border-slate-800/80 mt-6 flex items-center justify-between">
+                            <div>
+                                <span class="block text-slate-400 text-[10px] uppercase font-bold">Investimento Estimado</span>
+                                <span class="text-lg font-bold text-brand-solar">R$ 115.000</span>
+                            </div>
+                            <button onclick="prefillCalculator(115000, 'comercial', 1200)" class="w-10 h-10 rounded-xl bg-brand-500/10 hover:bg-brand-500 text-brand-500 hover:text-slate-950 flex items-center justify-center transition-all shadow-md">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 5 -->
+                <div class="product-card glassmorphism rounded-3xl overflow-hidden flex flex-col group hover:border-brand-500/30 transition-all duration-300 hover:-translate-y-1" data-category="baterias">
+                    <div class="h-48 bg-slate-800 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=400&q=80" alt="Bateria EcoPack" onerror="this.src='https://placehold.co/400x300/10b981/111827?text=EcoPack+Battery'" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+                        <span class="absolute top-4 left-4 z-20 bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full">Baterias & Backup</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold text-white group-hover:text-brand-500 transition-colors">Bateria EcoPack Pro 10kWh</h3>
+                            <p class="text-slate-400 text-xs line-clamp-3">Liberdade total da rede elétrica. Bateria inteligente de Lítio Ferro Fosfato (LiFePO4) com até 10.000 ciclos de vida útil.</p>
+                        </div>
+                        <div class="pt-6 border-t border-slate-800/80 mt-6 flex items-center justify-between">
+                            <div>
+                                <span class="block text-slate-400 text-[10px] uppercase font-bold">Investimento Estimado</span>
+                                <span class="text-lg font-bold text-brand-solar">R$ 18.900</span>
+                            </div>
+                            <button onclick="prefillCalculator(18900, 'baterias', 200)" class="w-10 h-10 rounded-xl bg-brand-500/10 hover:bg-brand-500 text-brand-500 hover:text-slate-950 flex items-center justify-center transition-all shadow-md">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 6 -->
+                <div class="product-card glassmorphism rounded-3xl overflow-hidden flex flex-col group hover:border-brand-500/30 transition-all duration-300 hover:-translate-y-1" data-category="baterias">
+                    <div class="h-48 bg-slate-800 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=400&q=80" alt="EV Charger" onerror="this.src='https://placehold.co/400x300/10b981/111827?text=EV+Charger'" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+                        <span class="absolute top-4 left-4 z-20 bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full">Baterias & Backup</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold text-white group-hover:text-brand-500 transition-colors">Carregador EV SmartVolt</h3>
+                            <p class="text-slate-400 text-xs line-clamp-3">Estação de recarga inteligente de 22kW para veículos elétricos. Sincroniza diretamente com o excedente de energia das suas placas.</p>
+                        </div>
+                        <div class="pt-6 border-t border-slate-800/80 mt-6 flex items-center justify-between">
+                            <div>
+                                <span class="block text-slate-400 text-[10px] uppercase font-bold">Investimento Estimado</span>
+                                <span class="text-lg font-bold text-brand-solar">R$ 6.200</span>
+                            </div>
+                            <button onclick="prefillCalculator(6200, 'baterias', 100)" class="w-10 h-10 rounded-xl bg-brand-500/10 hover:bg-brand-500 text-brand-500 hover:text-slate-950 flex items-center justify-center transition-all shadow-md">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 7 -->
+                <div class="product-card glassmorphism rounded-3xl overflow-hidden flex flex-col group hover:border-brand-500/30 transition-all duration-300 hover:-translate-y-1" data-category="servicos">
+                    <div class="h-48 bg-slate-800 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1624397640188-c4b368e6d26b?auto=format&fit=crop&w=400&q=80" alt="Manutenção Solar" onerror="this.src='https://placehold.co/400x300/10b981/111827?text=Manutencao+Solar'" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+                        <span class="absolute top-4 left-4 z-20 bg-indigo-500/20 border border-indigo-500/30 text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">Serviços</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold text-white group-hover:text-brand-500 transition-colors">Plano EcoSolaris Care</h3>
+                            <p class="text-slate-400 text-xs line-clamp-3">Manutenção preditiva anual que inclui limpeza das placas com água desmineralizada e checagem térmica por drone termográfico.</p>
+                        </div>
+                        <div class="pt-6 border-t border-slate-800/80 mt-6 flex items-center justify-between">
+                            <div>
+                                <span class="block text-slate-400 text-[10px] uppercase font-bold">Mensalidade Inicial</span>
+                                <span class="text-lg font-bold text-brand-solar">R$ 149/mês</span>
+                            </div>
+                            <button onclick="switchTab('simulador')" class="w-10 h-10 rounded-xl bg-brand-500/10 hover:bg-brand-500 text-brand-500 hover:text-slate-950 flex items-center justify-center transition-all shadow-md">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 8 -->
+                <div class="product-card glassmorphism rounded-3xl overflow-hidden flex flex-col group hover:border-brand-500/30 transition-all duration-300 hover:-translate-y-1" data-category="servicos">
+                    <div class="h-48 bg-slate-800 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=400&q=80" alt="Consultoria Solar" onerror="this.src='https://placehold.co/400x300/10b981/111827?text=Consultoria+Energetica'" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+                        <span class="absolute top-4 left-4 z-20 bg-indigo-500/20 border border-indigo-500/30 text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">Serviços</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold text-white group-hover:text-brand-500 transition-colors">Auditoria e Retrofit Energético</h3>
+                            <p class="text-slate-400 text-xs line-clamp-3">Análise profunda da infraestrutura corporativa atual visando eliminação de desperdício energético antes da transição solar.</p>
+                        </div>
+                        <div class="pt-6 border-t border-slate-800/80 mt-6 flex items-center justify-between">
+                            <div>
+                                <span class="block text-slate-400 text-[10px] uppercase font-bold">Preço de Partida</span>
+                                <span class="text-lg font-bold text-brand-solar">R$ 1.800</span>
+                            </div>
+                            <button onclick="switchTab('simulador')" class="w-10 h-10 rounded-xl bg-brand-500/10 hover:bg-brand-500 text-brand-500 hover:text-slate-950 flex items-center justify-center transition-all shadow-md">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- PÁGINA 3: HISTÓRICO DA EMPRESA (SOBRE NÓS) -->
+        <section id="tab-sobre" class="tab-content py-12 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 hidden">
+            <!-- Cabeçalho Sobre Nós -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-500 font-semibold tracking-wider text-sm uppercase">Nossa Jornada</span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-display text-white mt-2">Mudar o Mundo Sob a Luz do Sol</h2>
+                <p class="text-slate-400 mt-4 text-sm sm:text-base">Fundada com o ideal de tornar a autonomia energética acessível, a EcoSolaris se orgulha de contar sua própria evolução tecnológica.</p>
+            </div>
+
+            <!-- Missão, Visão, Valores Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
+                <div class="glassmorphism p-8 rounded-3xl border border-slate-700/40 text-center space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-brand-500/10 text-brand-500 flex items-center justify-center text-3xl mx-auto">
+                        <i class="fa-solid fa-earth-americas"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Missão</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Descentralizar e simplificar a energia limpa por meio de tecnologia inteligente, reduzindo o impacto ambiental e capacitando famílias e indústrias a produzirem sua própria energia.
+                    </p>
+                </div>
+
+                <div class="glassmorphism p-8 rounded-3xl border border-slate-700/40 text-center space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-brand-solar/10 text-brand-solar flex items-center justify-center text-3xl mx-auto">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Visão</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Ser a maior referência nacional em ecossistemas de geração distribuída inteligente e sustentabilidade assistida por inteligência artificial até 2030.
+                    </p>
+                </div>
+
+                <div class="glassmorphism p-8 rounded-3xl border border-slate-700/40 text-center space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-3xl mx-auto">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Valores</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Ética socioambiental rigorosa, inovação tecnológica focada na simplicidade humana, transparência em custos e fomento ao desenvolvimento de carreiras verdes.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Linha do Tempo / Cronologia -->
+            <div class="mb-24">
+                <h3 class="text-2xl font-bold text-center text-white mb-12">Nossa Evolução de Sucesso</h3>
+                
+                <div class="relative border-l-2 border-slate-700/80 ml-4 md:ml-32">
+                    <!-- Marco 1 -->
+                    <div class="mb-12 ml-6 relative">
+                        <span class="absolute -left-[35px] top-1.5 w-6 h-6 rounded-full bg-brand-500 border-4 border-slate-900 flex items-center justify-center z-10"></span>
+                        <div class="glassmorphism p-6 rounded-2xl border border-slate-700/40 max-w-2xl">
+                            <span class="text-brand-500 font-extrabold text-lg block font-display">2018 - O Nascer do Sol</span>
+                            <h4 class="text-white font-bold text-base mt-1">Fundação da EcoSolaris</h4>
+                            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                                Nascemos na garagem dos fundadores com foco na instalação residencial tradicional de painéis solares em São Paulo. Logo percebemos que a transição energética precisava ser mais simples.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Marco 2 -->
+                    <div class="mb-12 ml-6 relative">
+                        <span class="absolute -left-[35px] top-1.5 w-6 h-6 rounded-full bg-brand-solar border-4 border-slate-900 flex items-center justify-center z-10"></span>
+                        <div class="glassmorphism p-6 rounded-2xl border border-slate-700/40 max-w-2xl">
+                            <span class="text-brand-solar font-extrabold text-lg block font-display">2021 - O Nascimento do Solito</span>
+                            <h4 class="text-white font-bold text-base mt-1">Inovação em IoT e Mascote Inteligente</h4>
+                            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                                Para guiar nossos clientes na gestão de energia diária, desenvolvemos a primeira versão do mascote Solito, integrado à central inteligente que otimiza o uso do inversor solar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Marco 3 -->
+                    <div class="mb-12 ml-6 relative">
+                        <span class="absolute -left-[35px] top-1.5 w-6 h-6 rounded-full bg-brand-500 border-4 border-slate-900 flex items-center justify-center z-10"></span>
+                        <div class="glassmorphism p-6 rounded-2xl border border-slate-700/40 max-w-2xl">
+                            <span class="text-brand-500 font-extrabold text-lg block font-display">2024 - Escala Industrial</span>
+                            <h4 class="text-white font-bold text-base mt-1">Abertura de Filiais e Grandes Projetos</h4>
+                            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                                Expansão nacional com novos escritórios de engenharia, atendendo mais de 2.000 clientes residenciais e completando nossas primeiras 50 usinas solares corporativas blindadas.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Marco 4 -->
+                    <div class="ml-6 relative">
+                        <span class="absolute -left-[35px] top-1.5 w-6 h-6 rounded-full bg-emerald-500 border-4 border-slate-900 flex items-center justify-center z-10 animate-pulse"></span>
+                        <div class="glassmorphism p-6 rounded-2xl border border-slate-700/40 max-w-2xl">
+                            <span class="text-emerald-400 font-extrabold text-lg block font-display">2026 - O Futuro É Agora</span>
+                            <h4 class="text-white font-bold text-base mt-1">Liderança em Sustentabilidade Ativa</h4>
+                            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                                Consolidamos nosso sistema com baterias integradas inteligentes e fomos premiados como a melhor empresa para o desenvolvimento de soluções ecológicas do país. O Solito agora fala de forma interativa por voz no app!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mascote Solito Histórias Divertidas -->
+            <div class="glassmorphism p-8 rounded-3xl border border-slate-700/50 flex flex-col md:flex-row items-center gap-6 max-w-4xl mx-auto">
+                <div class="w-32 h-32 flex-shrink-0">
+                    <!-- Solito Minified Mascote -->
+                    <svg viewBox="0 0 100 100" class="w-full h-full animate-float">
+                        <circle cx="50" cy="50" r="30" fill="#f59e0b" />
+                        <rect x="35" y="45" width="10" height="15" rx="5" fill="#1e293b" />
+                        <rect x="55" y="45" width="10" height="15" rx="5" fill="#1e293b" />
+                        <path d="M40 70 Q50 80 60 70" stroke="#1e293b" stroke-width="4" fill="none" />
+                        <circle cx="50" cy="15" r="6" fill="#10b981" />mages.unsplash.com/photo-1540569014015-19a7be504e3a?auto=format&amp;fit=crop&amp;w=350&amp;q=80" alt="M
+                        <line x1="50" y1="20" x2="50" y2="30" stroke="#10b981" stroke-width="4" />
+                    </svg>
+                </div>
+                <div class="text-center md:text-left space-y-2">
+                    <span class="bg-brand-solar/20 text-brand-solar text-xs font-bold uppercase px-3 py-1 rounded-full">Curiosidade do Solito</span>
+                    <h4 class="text-white font-bold text-lg">Por que me chamam de Solito?</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        "Meu nome vem da combinação de 'Sol' e 'Infinita Autonomia'. Além disso, eu tenho esse formato simpático porque fui criado para provar que a energia do futuro é leve, amigável e extremamente segura!"
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- PÁGINA 4: EQUIPE E UNIFORMES -->
+        <section id="tab-equipe" class="tab-content py-12 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 hidden">
+            <!-- Cabeçalho Equipe -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-solar font-semibold tracking-wider text-sm uppercase">Segurança e Profissionalismo</span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-display text-white mt-2">Identificação de Equipe & Uniformes</h2>
+                <p class="text-slate-400 mt-4 text-sm sm:text-base">Prezamos pela transparência e pela segurança nas suas visitas comerciais e instalações operacionais. Conheça abaixo o nosso padrão oficial de identificação profissional e os especialistas prontos para atendê-lo.</p>
+            </div>
+
+
+            <!-- SEÇÃO 1: GUIA DE UNIFORMES OFICIAIS (Anti-Fraude) -->
+            <div class="mb-20">
+                <div class="flex items-center gap-3 mb-8 justify-center md:justify-start">
+                    <div class="w-2.5 h-6 bg-brand-500 rounded-full"></div>
+                    <h3 class="text-2xl font-bold text-white font-display">1. Padrão de Identificação de Uniformes</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+                    <!-- Cartão Uniforme Comercial -->
+                    <div class="glassmorphism p-8 rounded-3xl border border-slate-700/40 relative overflow-hidden group hover:border-brand-500/30 transition-all duration-300">
+                        <div class="absolute top-0 right-0 bg-brand-500/10 text-brand-500 font-extrabold text-xs px-4 py-2 rounded-bl-2xl uppercase tracking-wider">
+                            Padrão Administrativo
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                            <!-- Imagem Completa do Modelo de Uniforme Comercial -->
+                            <div class="w-full sm:w-44 h-56 rounded-2xl bg-slate-850 overflow-hidden relative border border-slate-700/60 flex-shrink-0">
+                                <img src="C:\Users\nao.santos\Desktop\prototipo empresa\caramelo.png" alt="Modelo Uniforme Comercial" onerror="this.src='https://placehold.co/350x450/1e293b/10b981?text=Polo+Comercial'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute bottom-2 left-2 bg-slate-950/80 backdrop-blur-sm text-[10px] text-brand-500 font-bold px-2 py-1 rounded">
+                                    <i class="fa-solid fa-shirt mr-1"></i>Polo Oficial
+                                </div>
+                            </div>
+                            <div class="space-y-4 flex-grow">
+                                <h4 class="text-xl font-bold text-white">Uniforme da Equipe Comercial</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">
+                                    Utilizado por consultores comerciais, gerentes de contas e nossa liderança em reuniões de consultoria, visitas iniciais de avaliação de custos e atendimento corporativo.
+                                </p>
+                                <ul class="space-y-2 text-xs text-slate-300">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-500"></i> <strong class="text-white">Camisa Polo Executiva</strong> na cor cinza-chumbo com detalhes em verde-esmeralda.</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-500"></i> <strong class="text-white">Badge Bordado:</strong> Logotipo EcoSolaris do lado esquerdo do peito e o mascote Solito na manga direita.</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-500"></i> <strong class="text-white">Acessório de Apoio:</strong> Tablet ou pasta contendo os relatórios corporativos.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cartão Uniforme Operacional -->
+                    <div class="glassmorphism p-8 rounded-3xl border border-slate-700/40 relative overflow-hidden group hover:border-brand-solar/30 transition-all duration-300">
+                        <div class="absolute top-0 right-0 bg-brand-solar/10 text-brand-solar font-extrabold text-xs px-4 py-2 rounded-bl-2xl uppercase tracking-wider">
+                            Padrão Técnico de Campo
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                            <!-- Imagem Completa do Modelo de Uniforme Operacional -->
+                            <div class="w-full sm:w-44 h-56 rounded-2xl bg-slate-850 overflow-hidden relative border border-slate-700/60 flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=350&q=80" alt="Modelo Uniforme Operacional" onerror="this.src='https://placehold.co/350x450/1e293b/f59e0b?text=Kit+Operacional'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute bottom-2 left-2 bg-slate-950/80 backdrop-blur-sm text-[10px] text-brand-solar font-bold px-2 py-1 rounded">
+                                    <i class="fa-solid fa-helmet-safety mr-1"></i>EPI & Colete
+                                </div>
+                            </div>
+                            <div class="space-y-4 flex-grow">
+                                <h4 class="text-xl font-bold text-white">Uniforme da Equipe Operacional</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">
+                                    Utilizado obrigatoriamente por engenheiros de campo, técnicos instaladores e equipes de manutenção em telhados e no manuseio de caixas de distribuição e inversores.
+                                </p>
+                                <ul class="space-y-2 text-xs text-slate-300">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-solar"></i> <strong class="text-white">Colete de Alta Visibilidade</strong> com faixas reflexivas amarelas/laranjas sobre polo cinza-grafite.</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-solar"></i> <strong class="text-white">EPIs Homologados:</strong> Capacete de proteção solar na cor branca e óculos anti-impacto.</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-solar"></i> <strong class="text-white">Acessório de Apoio:</strong> Cinto de ferramentas reforçado e talabarte antiqueda.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Dica Anti-Fraude com Mascote Solito -->
+                <div class="bg-gradient-to-br from-brand-solar/5 to-transparent border border-brand-solar/20 rounded-3xl p-6 max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-20 h-20 flex-shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-full h-full">
+                            <circle cx="50" cy="50" r="30" fill="#f59e0b" />
+                            <circle cx="50" cy="15" r="6" fill="#10b981" />
+                            <line x1="50" y1="20" x2="50" y2="30" stroke="#10b981" stroke-width="4" />
+                            <!-- Olhos de atenção -->
+                            <rect x="38" y="45" width="8" height="12" rx="4" fill="#1e293b" />
+                            <rect x="54" y="45" width="8" height="12" rx="4" fill="#1e293b" />
+                            <path d="M43 65 Q50 58 57 65" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="space-y-2 text-center md:text-left">
+                        <span class="bg-brand-solar text-slate-950 text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full"><i class="fa-solid fa-shield-halved mr-1"></i>Guia de Segurança Ativa</span>
+                        <h4 class="text-white font-bold text-base">Checagem de Identidade Obrigatória:</h4>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                            "Atenção, parceiro! Todo profissional da EcoSolaris possui um <strong class="text-white">Crachá Físico Inteligente</strong> com QR Code criptografado. Ao receber uma visita comercial ou técnica, basta apontar a câmera do seu celular para o crachá: ele exibirá em tempo real nossa confirmação de cadastro no sistema. Na dúvida, ligue no nosso 0800!"
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- SEÇÃO 2: NOSSO TIME DE ESPECIALISTAS -->
+            <div>
+                <div class="flex items-center gap-3 mb-8 justify-center md:justify-start">
+                    <div class="w-2.5 h-6 bg-brand-solar rounded-full"></div>
+                    <h3 class="text-2xl font-bold text-white font-display">2. Nosso Time de Especialistas</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+                    <!-- Membro 1: Amanda Mendes (Comercial / Board) -->
+                    <div class="glassmorphism p-6 rounded-3xl flex flex-col items-center text-center group border border-slate-700/40 hover:border-brand-500/30 transition-all duration-300">
+                        <div class="w-32 h-32 rounded-2xl bg-slate-800 overflow-hidden mb-4 relative border-2 border-brand-500/30 shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=300&h=300" alt="Amanda Mendes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <!-- Visual Badge de Uniforme Associado -->
+                            <div class="absolute bottom-0 inset-x-0 bg-brand-600/95 py-1 text-[9px] text-white font-extrabold uppercase tracking-widest"><i class="fa-solid fa-user-tie mr-1"></i>Padrão Comercial</div>
+                            <div class="absolute top-2 right-2 bg-brand-solar text-slate-950 text-[8px] font-extrabold rounded-full px-1.5 py-0.5 shadow">CRACHÁ</div>
+                        </div>
+                        <h4 class="text-white font-bold text-base">Amanda Mendes</h4>
+                        <span class="text-brand-solar font-semibold text-xs uppercase block mt-1">CEO & Co-fundadora</span>
+                        <p class="text-slate-400 text-xs mt-3 leading-relaxed">Engenheira de Energia (USP). Atua no alinhamento estratégico e atende grandes clientes corporativos.</p>
+                    </div>
+
+                    <!-- Membro 2: Thiago Silva (Operacional / Diretor de Operações) -->
+                    <div class="glassmorphism p-6 rounded-3xl flex flex-col items-center text-center group border border-slate-700/40 hover:border-brand-solar/30 transition-all duration-300">
+                        <div class="w-32 h-32 rounded-2xl bg-slate-800 overflow-hidden mb-4 relative border-2 border-brand-solar/30 shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=300&h=300" alt="Thiago Silva" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <!-- Visual Badge de Uniforme Associado -->
+                            <div class="absolute bottom-0 inset-x-0 bg-amber-500/95 py-1 text-[9px] text-slate-950 font-extrabold uppercase tracking-widest"><i class="fa-solid fa-helmet-safety mr-1"></i>Padrão Operacional</div>
+                            <div class="absolute top-2 right-2 bg-brand-solar text-slate-950 text-[8px] font-extrabold rounded-full px-1.5 py-0.5 shadow">CRACHÁ</div>
+                        </div>
+                        <h4 class="text-white font-bold text-base">Thiago Silva</h4>
+                        <span class="text-brand-solar font-semibold text-xs uppercase block mt-1">Diretor de Operações</span>
+                        <p class="text-slate-400 text-xs mt-3 leading-relaxed">Coordena a logística e a conformidade das equipes técnicas durante as implantações de maior escala.</p>
+                    </div>
+
+                    <!-- Membro 3: Carolina Ferraz (Operacional / Engenharia de Projetos) -->
+                    <div class="glassmorphism p-6 rounded-3xl flex flex-col items-center text-center group border border-slate-700/40 hover:border-brand-solar/30 transition-all duration-300">
+                        <div class="w-32 h-32 rounded-2xl bg-slate-800 overflow-hidden mb-4 relative border-2 border-brand-solar/30 shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=300&h=300" alt="Carolina Ferraz" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <!-- Visual Badge de Uniforme Associado -->
+                            <div class="absolute bottom-0 inset-x-0 bg-amber-500/95 py-1 text-[9px] text-slate-950 font-extrabold uppercase tracking-widest"><i class="fa-solid fa-helmet-safety mr-1"></i>Padrão Operacional</div>
+                            <div class="absolute top-2 right-2 bg-brand-solar text-slate-950 text-[8px] font-extrabold rounded-full px-1.5 py-0.5 shadow">CRACHÁ</div>
+                        </div>
+                        <h4 class="text-white font-bold text-base">Carolina Ferraz</h4>
+                        <span class="text-brand-solar font-semibold text-xs uppercase block mt-1">Engenheira de Projetos</span>
+                        <p class="text-slate-400 text-xs mt-3 leading-relaxed">Realiza as avaliações estruturais em telhados e acompanha a ativação física do sistema fotovoltaico.</p>
+                    </div>
+
+                    <!-- Membro 4: Lucas Ribeiro (Comercial / Tecnologia Office) -->
+                    <div class="glassmorphism p-6 rounded-3xl flex flex-col items-center text-center group border border-slate-700/40 hover:border-brand-500/30 transition-all duration-300">
+                        <div class="w-32 h-32 rounded-2xl bg-slate-800 overflow-hidden mb-4 relative border-2 border-brand-500/30 shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=300&h=300" alt="Lucas Ribeiro" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <!-- Visual Badge de Uniforme Associado -->
+                            <div class="absolute bottom-0 inset-x-0 bg-brand-600/95 py-1 text-[9px] text-white font-extrabold uppercase tracking-widest"><i class="fa-solid fa-user-tie mr-1"></i>Padrão Comercial</div>
+                            <div class="absolute top-2 right-2 bg-brand-solar text-slate-950 text-[8px] font-extrabold rounded-full px-1.5 py-0.5 shadow">CRACHÁ</div>
+                        </div>
+                        <h4 class="text-white font-bold text-base">Lucas Ribeiro</h4>
+                        <span class="text-brand-solar font-semibold text-xs uppercase block mt-1">Arquiteto de IoT</span>
+                        <p class="text-slate-400 text-xs mt-3 leading-relaxed">Especialista em software residente no escritório, desenvolvendo a integração dos sistemas inteligentes.</p>
+                    </div>
+
+                    <!-- Membro 5: Beatriz Souza (Comercial / Customer Success) -->
+                    <div class="glassmorphism p-6 rounded-3xl flex flex-col items-center text-center group border border-slate-700/40 hover:border-brand-500/30 transition-all duration-300">
+                        <div class="w-32 h-32 rounded-2xl bg-slate-800 overflow-hidden mb-4 relative border-2 border-brand-500/30 shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300&h=300" alt="Beatriz Souza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <!-- Visual Badge de Uniforme Associado -->
+                            <div class="absolute bottom-0 inset-x-0 bg-brand-600/95 py-1 text-[9px] text-white font-extrabold uppercase tracking-widest"><i class="fa-solid fa-user-tie mr-1"></i>Padrão Comercial</div>
+                            <div class="absolute top-2 right-2 bg-brand-solar text-slate-950 text-[8px] font-extrabold rounded-full px-1.5 py-0.5 shadow">CRACHÁ</div>
+                        </div>
+                        <h4 class="text-white font-bold text-base">Beatriz Souza</h4>
+                        <span class="text-brand-solar font-semibold text-xs uppercase block mt-1">Líder de Customer Success</span>
+                        <p class="text-slate-400 text-xs mt-3 leading-relaxed">Orienta e apoia no pós-instalação, ensinando o cliente a gerir a economia de energia pelo app.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- PÁGINA 5: SIMULADOR DE ROI / ORÇAMENTO INTERATIVO -->
+        <section id="tab-simulador" class="tab-content py-12 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 hidden">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-500 font-semibold tracking-wider text-sm uppercase">Simulador Financeiro Inteligente</span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-display text-white mt-2">Simulador de ROI Georreferenciado</h2>
+                <p class="text-slate-400 mt-4 text-sm sm:text-base">Insira seu CEP para identificarmos sua concessionária de energia e aplicar as tarifas reais aprovadas pela ANEEL.</p>
+            </div>
+
+            <!-- Layout do Simulador -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Coluna de Configuração de Parâmetros (Esquerda) -->
+                <div class="lg:col-span-5 glassmorphism p-6 sm:p-8 rounded-3xl border border-slate-700/50 space-y-6">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-brand-solar"></i>Sua Localização & Região
+                    </h3>
+
+                    <!-- Entrada de CEP para busca dinâmica -->
+                    <div class="space-y-2">
+                        <label for="input-cep" class="block text-sm text-slate-300 font-medium">CEP da Instalação *</label>
+                        <div class="relative">
+                            <input type="text" id="input-cep" maxlength="9" placeholder="01310-100" onkeyup="handleCepInput(this)" class="w-full bg-slate-800 border border-slate-700 text-slate-200 py-3.5 pl-4 pr-12 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <div class="absolute right-4 top-1/2 -translate-y-1/2 flex items-center">
+                                <span id="cep-loading" class="hidden"><i class="fa-solid fa-circle-notch animate-spin text-brand-500"></i></span>
+                                <span id="cep-success" class="hidden text-emerald-500"><i class="fa-solid fa-circle-check"></i></span>
+                            </div>
+                        </div>
+                        <span id="cep-feedback" class="block text-xs text-slate-400">Digite o CEP para aplicar a tarifa real da sua região.</span>
+                    </div>
+
+                    <div class="border-t border-slate-800 my-4"></div>
+
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-brand-500"></i>Parâmetros de Consumo
+                    </h3>
+
+                    <!-- Categoria da Instalação / Classe de Consumo -->
+                    <div class="space-y-3">
+                        <label for="input-category" class="block text-sm text-slate-300 font-medium">Categoria da Instalação (Tarifa)</label>
+                        <select id="input-category" onchange="calculateROI()" class="w-full bg-slate-800 border border-slate-700/60 text-slate-200 py-3.5 px-4 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="urbano" selected>Urbano (Residencial) - Tarifa Plena</option>
+                            <option value="comercial">Comercial - Alta demanda diurna</option>
+                            <option value="industrial">Industrial - Demanda contratada / Escala</option>
+                            <option value="rural">Rural / Agro - Isenções e financiamentos verdes</option>
+                        </select>
+                    </div>
+
+                    <!-- Slider 1: Gasto Mensal -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm">
+                            <label class="text-slate-300 font-medium">Gasto Mensal Médio (Luz)</label>
+                            <span class="text-brand-solar font-bold" id="val-bill-label">R$ 450</span>
+                        </div>
+                        <input type="range" id="input-bill" min="150" max="5000" step="50" value="450" oninput="calculateROI()" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-brand-500">
+                        <div class="flex justify-between text-slate-500 text-[10px]">
+                            <span>R$ 150</span>
+                            <span>R$ 5.000</span>
+                        </div>
+                    </div>
+
+                    <!-- Slider 2: Espaço de Telhado -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm">
+                            <label class="text-slate-300 font-medium">Área Disponível de Telhado</label>
+                            <span class="text-brand-500 font-bold" id="val-area-label">40 m²</span>
+                        </div>
+                        <input type="range" id="input-area" min="10" max="300" step="5" value="40" oninput="calculateROI()" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-brand-500">
+                        <div class="flex justify-between text-slate-500 text-[10px]">
+                            <span>10 m²</span>
+                            <span>300 m²</span>
+                        </div>
+                    </div>
+
+                    <!-- Botões de Opção Adicional -->
+                    <div class="space-y-3 pt-2">
+                        <label class="block text-sm text-slate-300 font-medium">Baterias e Backup Inteligente?</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <button onclick="setBatteryOption(false)" id="btn-battery-no" class="battery-opt-btn py-3 rounded-xl border font-bold text-sm transition-all bg-brand-500 text-slate-950 border-brand-500">
+                                Não, somente rede
+                            </button>
+                            <button onclick="setBatteryOption(true)" id="btn-battery-yes" class="battery-opt-btn py-3 rounded-xl border font-bold text-sm transition-all bg-slate-800 text-slate-300 border-slate-700/60">
+                                Sim, adicionar EcoPack
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Nível dos Equipamentos (Premium ou Standard) -->
+                    <div class="space-y-3 pt-2">
+                        <label class="block text-sm text-slate-300 font-medium">Categoria dos Painéis Solares</label>
+                        <select id="input-tier" onchange="calculateROI()" class="w-full bg-slate-800 border border-slate-700/60 text-slate-200 py-3.5 px-4 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="standard">Painéis N-Type Standard (Eficiência 20%)</option>
+                            <option value="premium" selected>Painéis Smart Silicon Premium (Eficiência 22.8%)</option>
+                        </select>
+                    </div>
+
+                    <!-- Mensagem do Mascote Solito Reativa -->
+                    <div class="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-4 flex items-start gap-4">
+                        <div class="w-12 h-12 flex-shrink-0">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <circle cx="50" cy="50" r="30" fill="#f59e0b" />
+                                <rect x="35" y="45" width="10" height="15" rx="5" fill="#1e293b" />
+                                <rect x="55" y="45" width="10" height="15" rx="5" fill="#1e293b" />
+                                <path d="M40 70 Q50 80 60 70" stroke="#1e293b" stroke-width="4" fill="none" />
+                                <circle cx="50" cy="15" r="6" fill="#10b981" />
+                                <line x1="50" y1="20" x2="50" y2="30" stroke="#10b981" stroke-width="4" />
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] font-bold text-brand-solar uppercase">Dica Regional do Solito:</span>
+                            <p class="text-xs text-slate-300 mt-0.5" id="solito-calculator-comment">
+                                "Olá! Digite seu CEP para eu localizar as taxas exatas cobradas pela concessionária da sua cidade e deixar sua estimativa perfeitamente precisa!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna de Resultados / Cálculo em Tempo Real (Direita) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="glassmorphism p-6 sm:p-8 rounded-3xl border border-brand-500/20 bg-gradient-to-br from-slate-900/90 to-brand-500/5 relative overflow-hidden">
+                        <!-- Brilhos estáticos de fundo -->
+                        <div class="absolute -top-12 -right-12 w-48 h-48 bg-brand-500/10 rounded-full blur-3xl"></div>
+
+                        <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-pie text-brand-solar"></i>Estimativa Geral do Projeto
+                        </h3>
+
+                        <!-- Grid de Métricas Principais -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                            <!-- Tamanho do Sistema kWp -->
+                            <div class="bg-slate-950/50 border border-slate-800 rounded-2xl p-4">
+                                <span class="block text-xs text-slate-400 font-medium">Tamanho Recomendado</span>
+                                <span class="block text-2xl font-bold text-white mt-1" id="res-system-size">3.2 kWp</span>
+                                <span class="block text-xs text-slate-500 mt-1" id="res-panel-count">Aprox. 8 painéis solares</span>
+                            </div>
+
+                            <!-- Custo Total Estimado -->
+                            <div class="bg-slate-950/50 border border-slate-800 rounded-2xl p-4">
+                                <span class="block text-xs text-slate-400 font-medium">Investimento Total Estimado</span>
+                                <span class="block text-2xl font-bold text-brand-solar mt-1" id="res-total-cost">R$ 13.440</span>
+                                <span class="block text-xs text-slate-500 mt-1">Garantido em contrato</span>
+                            </div>
+
+                            <!-- Economia Mensal Estimada -->
+                            <div class="bg-slate-950/50 border border-slate-800 rounded-2xl p-4">
+                                <span class="block text-xs text-slate-400 font-medium font-bold text-brand-500" id="res-concessionaria">Tarifa Base: R$ 0,729 /kWh</span>
+                                <div class="flex items-baseline gap-2 mt-1">
+                                    <span class="text-2xl font-bold text-emerald-400" id="res-new-bill">R$ 55</span>
+                                    <span class="text-xs text-slate-500 line-through" id="res-old-bill">R$ 450</span>
+                                </div>
+                                <span class="block text-xs text-brand-500 mt-1" id="res-pct-economy"><i class="fa-solid fa-caret-down mr-1"></i>Economia de ~87%</span>
+                            </div>
+
+                            <!-- ROI - Tempo de Retorno -->
+                            <div class="bg-slate-950/50 border border-slate-800 rounded-2xl p-4">
+                                <span class="block text-xs text-slate-400 font-medium">Retorno do Investimento (ROI)</span>
+                                <span class="block text-2xl font-bold text-white mt-1" id="res-payback">2.8 Anos</span>
+                                <span class="block text-xs text-slate-500 mt-1">Depois disso, energia 100% livre</span>
+                            </div>
+                        </div>
+
+                        <!-- Detalhamento de Investimento Adicionado -->
+                        <div class="border-t border-slate-800 pt-6 mb-6">
+                            <h4 class="text-sm font-semibold text-white mb-3"><i class="fa-solid fa-receipt text-brand-solar mr-2"></i>Composição Detalhada do Investimento:</h4>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs text-slate-300">
+                                <div class="bg-slate-950/30 p-3 rounded-xl border border-slate-800/80">
+                                    <span class="block text-slate-500 mb-0.5">Painéis Solares Premium:</span>
+                                    <strong class="text-white text-sm" id="detail-panels">R$ 5.376</strong>
+                                </div>
+                                <div class="bg-slate-950/30 p-3 rounded-xl border border-slate-800/80">
+                                    <span class="block text-slate-500 mb-0.5">Inversores & Eletrônica:</span>
+                                    <strong class="text-white text-sm" id="detail-inverters">R$ 3.360</strong>
+                                </div>
+                                <div class="bg-slate-950/30 p-3 rounded-xl border border-slate-800/80">
+                                    <span class="block text-slate-500 mb-0.5">Estruturas & Cabeamento:</span>
+                                    <strong class="text-white text-sm" id="detail-structures">R$ 2.688</strong>
+                                </div>
+                                <div class="bg-slate-950/30 p-3 rounded-xl border border-slate-800/80">
+                                    <span class="block text-slate-500 mb-0.5">Engenharia & Projeto:</span>
+                                    <strong class="text-white text-sm" id="detail-engineering">R$ 2.016</strong>
+                                </div>
+                                <!-- Custos logísticos calculados com base no CEP -->
+                                <div class="bg-slate-950/30 p-3 rounded-xl border border-slate-800/80 relative overflow-hidden group">
+                                    <div class="absolute top-0 right-0 w-1 h-full bg-brand-solar"></div>
+                                    <span class="block text-slate-500 mb-0.5">Frete & Transporte de Carga:</span>
+                                    <strong class="text-brand-solar text-sm" id="detail-frete">R$ 0</strong>
+                                </div>
+                                <div class="bg-slate-950/30 p-3 rounded-xl border border-slate-800/80 relative overflow-hidden group">
+                                    <div class="absolute top-0 right-0 w-1 h-full bg-brand-500"></div>
+                                    <span class="block text-slate-500 mb-0.5">Viagem & Hospedagem de Equipe:</span>
+                                    <strong class="text-brand-500 text-sm" id="detail-estadia">R$ 0</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Análise de Categoria Tarifária Adicionada -->
+                        <div class="bg-slate-950/40 p-4 rounded-2xl border border-slate-800 mb-6">
+                            <h4 class="text-xs font-bold text-brand-solar uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-info"></i> Análise de Impacto Tarifário (Sua Região)
+                            </h4>
+                            <p class="text-xs text-slate-300 leading-relaxed" id="category-impact-text">
+                                Carregando análise de impacto tarifário regional...
+                            </p>
+                        </div>
+
+                        <!-- Barra de Economia de CO2 -->
+                        <div class="border-t border-slate-800 pt-6">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-slate-300 font-medium"><i class="fa-solid fa-leaf text-emerald-500 mr-2"></i>Compensação Anual de Carbono</span>
+                                <span class="text-emerald-400 font-bold" id="res-co2-offset">3.8 Toneladas de CO₂</span>
+                            </div>
+                            <div class="w-full bg-slate-950 rounded-full h-3 overflow-hidden">
+                                <div id="bar-co2" class="bg-gradient-to-r from-brand-500 to-emerald-400 h-full rounded-full" style="width: 45%;"></div>
+                            </div>
+                            <span class="block text-[11px] text-slate-500 mt-2">Equivalente ao plantio de <strong class="text-slate-300" id="res-trees">27 árvores</strong> nativas por ano.</span>
+                        </div>
+                    </div>
+
+                    <!-- Caixa de Conversão e Próximo Passo -->
+                    <div class="glassmorphism p-6 rounded-3xl border border-slate-700/40 text-center space-y-4">
+                        <h4 class="text-lg font-bold text-white">Gostou da simulação do Solito?</h4>
+                        <p class="text-sm text-slate-400 max-w-lg mx-auto">Nossos engenheiros podem avaliar seu telhado via satélite sem custo e enviar uma proposta final detalhada em PDF.</p>
+                        <div class="flex flex-col sm:flex-row justify-center gap-4 pt-2">
+                            <input type="email" id="sim-contact-email" placeholder="Digite seu melhor e-mail" class="bg-slate-800 border border-slate-700 text-slate-200 py-3.5 px-4 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 max-w-sm w-full">
+                            <button onclick="submitSimLead()" class="bg-gradient-to-r from-brand-500 to-brand-solar text-slate-950 font-bold px-6 py-3.5 rounded-xl text-sm shadow-md hover:scale-102 transition-transform">
+                                Solicitar Proposta Oficial
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- PÁGINA 6: TRABALHE CONOSCO -->
+        <section id="tab-carreiras" class="tab-content py-12 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 hidden">
+            <!-- Cabeçalho Trabalhe Conosco -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-500 font-semibold tracking-wider text-sm uppercase">Carreiras Verdes</span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-display text-white mt-2">Venha Desenhar o Amanhã Conosco</h2>
+                <p class="text-slate-400 mt-4 text-sm sm:text-base">Procuramos mentes inovadoras e apaixonadas por sustentabilidade tecnológica para somar à nossa equipe técnica e corporativa.</p>
+            </div>
+
+            <!-- Grade de Vagas Disponíveis -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Vagas Abertas -->
+                <div class="lg:col-span-6 space-y-6">
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-briefcase text-brand-500"></i>Vagas em Aberto
+                    </h3>
+
+                    <!-- Vaga 1 -->
+                    <div class="glassmorphism p-6 rounded-2xl border border-slate-700/40 relative group hover:border-brand-500/30 transition-all duration-300">
+                        <span class="absolute top-6 right-6 bg-brand-500/15 border border-brand-500/20 text-brand-500 text-xs px-2.5 py-1 rounded-full font-semibold">Instalação</span>
+                        <h4 class="text-lg font-bold text-white">Instalador Técnico Fotovoltaico Jr/Pl</h4>
+                        <p class="text-slate-400 text-xs mt-2 leading-relaxed">Instalação física de estruturas de fixação, painéis solares e cabeamento em telhados de clientes residenciais e comerciais.</p>
+                        <div class="flex gap-4 mt-4 text-[11px] text-slate-500 font-semibold">
+                            <span><i class="fa-solid fa-location-dot mr-1"></i>São Paulo, SP</span>
+                            <span><i class="fa-solid fa-wallet mr-1"></i>R$ 2.800 - R$ 3.800</span>
+                        </div>
+                    </div>
+
+                    <!-- Vaga 2 -->
+                    <div class="glassmorphism p-6 rounded-2xl border border-slate-700/40 relative group hover:border-brand-500/30 transition-all duration-300">
+                        <span class="absolute top-6 right-6 bg-brand-solar/15 border border-brand-solar/20 text-brand-solar text-xs px-2.5 py-1 rounded-full font-semibold">Comercial</span>
+                        <h4 class="text-lg font-bold text-white">Consultor Técnico Comercial de Energia</h4>
+                        <p class="text-slate-400 text-xs mt-2 leading-relaxed">Prospecção ativa, elaboração de pré-dimensionamento, apresentação comercial para médias e grandes empresas e fechamento de novos projetos.</p>
+                        <div class="flex gap-4 mt-4 text-[11px] text-slate-500 font-semibold">
+                            <span><i class="fa-solid fa-location-dot mr-1"></i>Campinas, SP (Híbrido)</span>
+                            <span><i class="fa-solid fa-wallet mr-1"></i>Fixo + Comissões Altas</span>
+                        </div>
+                    </div>
+
+                    <!-- Vaga 3 -->
+                    <div class="glassmorphism p-6 rounded-2xl border border-slate-700/40 relative group hover:border-brand-500/30 transition-all duration-300">
+                        <span class="absolute top-6 right-6 bg-indigo-500/15 border border-indigo-500/20 text-indigo-400 text-xs px-2.5 py-1 rounded-full font-semibold">Engenharia / Software</span>
+                        <h4 class="text-lg font-bold text-white">Desenvolvedor IoT & Sistemas Embarcados</h4>
+                        <p class="text-slate-400 text-xs mt-2 leading-relaxed">Criação de firmwares para o sistema de monitoramento de inversores solares e refinamento do cérebro virtual do mascote Solito.</p>
+                        <div class="flex gap-4 mt-4 text-[11px] text-slate-500 font-semibold">
+                            <span><i class="fa-solid fa-location-dot mr-1"></i>Remoto</span>
+                            <span><i class="fa-solid fa-wallet mr-1"></i>R$ 6.500 - R$ 9.000 (CLT)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário de Candidatura -->
+                <div class="lg:col-span-6">
+                    <div class="glassmorphism p-6 sm:p-8 rounded-3xl border border-slate-700/50 space-y-6">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-paper-plane text-brand-solar"></i>Envie Seu Currículo
+                        </h3>
+                        
+                        <form id="jobs-form" onsubmit="submitJobForm(event)" class="space-y-4">
+                            <!-- Nome Completo -->
+                            <div>
+                                <label for="candidate-name" class="block text-xs font-semibold text-slate-300 mb-2 uppercase">Nome Completo *</label>
+                                <input type="text" id="candidate-name" required placeholder="Digite seu nome" class="w-full bg-slate-800 border border-slate-700 text-slate-200 py-3.5 px-4 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+
+                            <!-- E-mail e Celular -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="candidate-email" class="block text-xs font-semibold text-slate-300 mb-2 uppercase">E-mail *</label>
+                                    <input type="email" id="candidate-email" required placeholder="seu@email.com" class="w-full bg-slate-800 border border-slate-700 text-slate-200 py-3.5 px-4 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                </div>
+                                <div>
+                                    <label for="candidate-phone" class="block text-xs font-semibold text-slate-300 mb-2 uppercase">Telefone Celular *</label>
+                                    <input type="tel" id="candidate-phone" required placeholder="(11) 99999-9999" class="w-full bg-slate-800 border border-slate-700 text-slate-200 py-3.5 px-4 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                </div>
+                            </div>
+
+                            <!-- Seleção da Vaga -->
+                            <div>
+                                <label for="candidate-position" class="block text-xs font-semibold text-slate-300 mb-2 uppercase">Vaga de Interesse *</label>
+                                <select id="candidate-position" required class="w-full bg-slate-800 border border-slate-700 text-slate-200 py-3.5 px-4 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                    <option value="">Selecione a vaga desejada...</option>
+                                    <option value="instalador">Instalador Técnico Fotovoltaico Jr/Pl</option>
+                                    <option value="consultor">Consultor Técnico Comercial de Energia</option>
+                                    <option value="desenvolvedor">Desenvolvedor IoT & Sistemas Embarcados</option>
+                                    <option value="geral">Banco de Talentos Geral (Futuro)</option>
+                                </select>
+                            </div>
+
+                            <!-- Carta de Apresentação -->
+                            <div>
+                                <label for="candidate-bio" class="block text-xs font-semibold text-slate-300 mb-2 uppercase">Por que você quer trabalhar na EcoSolaris? *</label>
+                                <textarea id="candidate-bio" rows="4" required placeholder="Escreva uma breve apresentação demonstrando sua paixão pela área" class="w-full bg-slate-800 border border-slate-700 text-slate-200 py-3.5 px-4 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                            </div>
+
+                            <!-- Envio de arquivo do currículo simulado -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase">Currículo (PDF, DOCX) *</label>
+                                <div class="relative border-2 border-dashed border-slate-700 hover:border-brand-500 rounded-xl p-4 text-center cursor-pointer transition-colors bg-slate-800/40" id="file-drop-area" onclick="document.getElementById('candidate-file').click()">
+                                    <input type="file" id="candidate-file" required class="hidden" accept=".pdf,.docx,.doc" onchange="handleFileSelected(event)">
+                                    <div class="space-y-1 text-slate-400">
+                                        <i class="fa-solid fa-cloud-arrow-up text-3xl text-slate-500" id="file-upload-icon"></i>
+                                        <p class="text-sm font-medium" id="file-upload-text">Arraste ou clique para enviar seu arquivo</p>
+                                        <p class="text-[10px] text-slate-500">Tamanho máximo de 5MB</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-slate-950 font-bold py-4 rounded-xl text-sm shadow-lg transition-transform hover:scale-102 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-file-invoice mr-1"></i>Enviar Minha Candidatura
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal de Feedback Personalizado do Mascote -->
+    <div id="feedback-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center z-[100] px-4">
+        <div class="glassmorphism max-w-md w-full rounded-3xl border border-slate-700/60 p-8 text-center space-y-6 animate-fade-in relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <div class="w-36 h-36 mx-auto animate-float">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="30" fill="#f59e0b" />
+                    <rect x="35" y="45" width="10" height="15" rx="5" fill="#1e293b" />
+                    <rect x="55" y="45" width="10" height="15" rx="5" fill="#1e293b" />
+                    <path d="M40 70 Q50 80 60 70" stroke="#1e293b" stroke-width="4" fill="none" />
+                    <circle cx="50" cy="15" r="6" fill="#10b981" />
+                    <line x1="50" y1="20" x2="50" y2="30" stroke="#10b981" stroke-width="4" />
+                </svg>
+            </div>
+            <div class="space-y-2">
+                <h4 class="text-2xl font-bold text-white" id="modal-title">Candidatura Enviada!</h4>
+                <p class="text-slate-400 text-sm leading-relaxed" id="modal-message">
+                    "Uhuul! Seu currículo foi recebido pela minha equipe. Já liguei meus sensores analíticos para avaliarmos suas habilidades. Entraremos em contato em breve!"
+                </p>
+            </div>
+            <button onclick="closeModal()" class="w-full bg-brand-500 hover:bg-brand-600 text-slate-950 font-bold py-3.5 rounded-xl text-sm shadow-md transition-colors">
+                Maravilha, Obrigado!
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER CORPORATIVO -->
+    <footer class="bg-slate-950 border-t border-slate-900 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
+            <!-- Brand Column -->
+            <div class="md:col-span-4 space-y-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-500 to-brand-solar flex items-center justify-center">
+                        <svg viewBox="0 0 100 100" class="w-6 h-6">
+                            <circle cx="50" cy="50" r="30" fill="#f59e0b" />
+                            <circle cx="50" cy="15" r="6" fill="#10b981" />
+                            <line x1="50" y1="20" x2="50" y2="30" stroke="#10b981" stroke-width="4" />
+                        </svg>
+                    </div>
+                    <span class="text-lg font-bold font-display text-white">Eco<span class="text-brand-solar">Solaris</span></span>
+                </div>
+                <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                    Sua parceira premium rumo à autossuficiência e transição ecológica. Reduza custos, ajude o planeta e tenha a consultoria divertida do Solito.
+                </p>
+                <!-- Redes Sociais -->
+                <div class="flex space-x-4 pt-2">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-700 transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-700 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-700 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Links Rápidos -->
+            <div class="md:col-span-2 space-y-4">
+                <h4 class="text-white font-bold text-sm uppercase tracking-wider">Explore</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li><button onclick="switchTab('home')" class="hover:text-white transition-colors">Início</button></li>
+                    <li><button onclick="switchTab('portfolio')" class="hover:text-white transition-colors">Portfólio</button></li>
+                    <li><button onclick="switchTab('simulador')" class="hover:text-white transition-colors">Simulador ROI</button></li>
+                    <li><button onclick="switchTab('sobre')" class="hover:text-white transition-colors">Histórico</button></li>
+                </ul>
+            </div>
+
+            <!-- Corporativo -->
+            <div class="md:col-span-2 space-y-4">
+                <h4 class="text-white font-bold text-sm uppercase tracking-wider">Corporativo</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li><button onclick="switchTab('equipe')" class="hover:text-white transition-colors">Equipe & Uniformes</button></li>
+                    <li><button onclick="switchTab('carreiras')" class="hover:text-white transition-colors">Trabalhe Conosco</button></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Termos & Privacidade</a></li>
+                </ul>
+            </div>
+
+            <!-- Contato / Info -->
+            <div class="md:col-span-4 space-y-4">
+                <h4 class="text-white font-bold text-sm uppercase tracking-wider">Fale Conosco</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-1 text-brand-solar"></i><span>Av. Solar da Tecnologia, 1024, Bloco C - Pinheiros, São Paulo/SP</span></li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-brand-solar"></i><span>0800-SOLARIS (765-2747)</span></li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-brand-solar"></i><span>contato@ecosolaris.ficticio.com</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-900 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <span class="text-xs text-slate-500">&copy; 2026 EcoSolaris S/A. Todos os direitos reservados. Projeto fictício para fins corporativos ilustrativos.</span>
+            <span class="text-xs text-slate-500">Desenvolvido com carinho sob a ótica do Solito <i class="fa-solid fa-sun text-brand-solar"></i></span>
+        </div>
+    </footer>
+
+    <!-- ============================================== -->
+    <script>
+        // Banco de dados de tarifas residenciais por estado brasileiro de acordo com dados ANEEL recentes (R$/kWh)
+        const tarifasPorEstado = {
+            'AC': 0.874, 'AL': 0.808, 'AP': 0.808, 'AM': 0.843, 'BA': 0.838,
+            'CE': 0.710, 'DF': 0.827, 'ES': 0.787, 'GO': 0.891, 'MA': 0.843,
+            'MT': 0.852, 'MS': 0.878, 'MG': 0.854, 'PA': 0.978, 'PB': 0.676,
+            'PR': 0.642, 'PE': 0.769, 'PI': 0.947, 'RJ': 0.863, 'RN': 0.744,
+            'RS': 0.819, 'RO': 0.841, 'RR': 0.641, 'SC': 0.695, 'SP': 0.729,
+            'SE': 0.708, 'TO': 0.930
+        };
+
+        // Estado inicial da aplicação
+        const appState = {
+            activeTab: 'home',
+            batteryBackup: false,
+            selectedFileName: '',
+            localTarifa: 0.729, // Default: São Paulo
+            localUF: 'SP',
+            localCidade: 'São Paulo'
+        };
+
+        // Função para Alternar Abas (SPA)
+        function switchTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('text-brand-500', 'bg-slate-800/60');
+                btn.classList.add('text-slate-300');
+            });
+
+            const targetContent = document.getElementById(`tab-${tabId}`);
+            if (targetContent) {
+                targetContent.classList.remove('hidden');
+                targetContent.classList.add('animate-fade-in');
+            }
+
+            const activeNavBtn = document.getElementById(`nav-${tabId}`);
+            if (activeNavBtn) {
+                activeNavBtn.classList.add('text-brand-500', 'bg-slate-800/60');
+                activeNavBtn.classList.remove('text-slate-300');
+            }
+
+            appState.activeTab = tabId;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        // Filtro de Categoria no Portfólio
+        function filterProducts(category) {
+            const cards = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => {
+                btn.classList.replace('bg-brand-500', 'bg-slate-800');
+                btn.classList.replace('text-slate-950', 'text-slate-300');
+                btn.classList.add('hover:bg-slate-700');
+            });
+
+            const activeBtn = document.getElementById(`filter-${category}`);
+            if (activeBtn) {
+                activeBtn.classList.replace('bg-slate-800', 'bg-brand-500');
+                activeBtn.classList.replace('text-slate-300', 'text-slate-950');
+                activeBtn.classList.remove('hover:bg-slate-700');
+            }
+
+            cards.forEach(card => {
+                if (category === 'todos' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function prefillCalculator(approxCost, category, recommendedWattage) {
+            switchTab('simulador');
+            const inputBill = document.getElementById('input-bill');
+            const inputArea = document.getElementById('input-area');
+            const inputCategory = document.getElementById('input-category');
+            
+            if (category === 'residencial') {
+                inputCategory.value = 'urbano';
+                inputBill.value = approxCost > 20000 ? 500 : 300;
+                inputArea.value = approxCost > 20000 ? 45 : 25;
+            } else if (category === 'comercial') {
+                inputCategory.value = 'comercial';
+                inputBill.value = approxCost > 80000 ? 2500 : 1200;
+                inputArea.value = approxCost > 80000 ? 150 : 80;
+            } else if (category === 'baterias') {
+                setBatteryOption(true);
+            }
+
+            calculateROI();
+        }
+
+        // Integração de CEP com API ViaCEP
+        async function handleCepInput(element) {
+            let cep = element.value.replace(/\D/g, '');
+            if (cep.length === 8) {
+                // Formata o CEP
+                element.value = cep.substring(0, 5) + '-' + cep.substring(5);
+                
+                const spinner = document.getElementById('cep-loading');
+                const check = document.getElementById('cep-success');
+                const feedback = document.getElementById('cep-feedback');
+                
+                spinner.classList.remove('hidden');
+                check.classList.add('hidden');
+                feedback.innerText = "Buscando localização solar...";
+
+                try {
+                    const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+                    const data = await response.json();
+                    
+                    spinner.classList.add('hidden');
+                    if (data.erro) {
+                        feedback.innerText = "CEP não encontrado. Usando tarifa base de SP.";
+                        feedback.className = "block text-xs text-red-400";
+                    } else {
+                        check.classList.remove('hidden');
+                        feedback.innerText = `Região detectada: ${data.localidade} - ${data.uf}`;
+                        feedback.className = "block text-xs text-emerald-400";
+                        
+                        // Atualiza estado local da localização e tarifas reais
+                        appState.localUF = data.uf;
+                        appState.localCidade = data.localidade;
+                        if (tarifasPorEstado[data.uf]) {
+                            appState.localTarifa = tarifasPorEstado[data.uf];
+                        } else {
+                            appState.localTarifa = 0.729;
+                        }
+                        
+                        // Recalcula o ROI com dados reais da região
+                        calculateROI();
+                    }
+                } catch (e) {
+                    spinner.classList.add('hidden');
+                    feedback.innerText = "Erro ao conectar. Usando tarifa base de SP.";
+                    feedback.className = "block text-xs text-red-400";
+                }
+            }
+        }
+
+        function setBatteryOption(value) {
+            appState.batteryBackup = value;
+            const btnNo = document.getElementById('btn-battery-no');
+            const btnYes = document.getElementById('btn-battery-yes');
+
+            if (value) {
+                btnYes.classList.replace('bg-slate-800', 'bg-brand-500');
+                btnYes.classList.replace('text-slate-300', 'text-slate-950');
+                btnYes.classList.add('border-brand-500');
+                btnNo.classList.replace('bg-brand-500', 'bg-slate-800');
+                btnNo.classList.replace('text-slate-950', 'text-slate-300');
+                btnNo.classList.remove('border-brand-500');
+            } else {
+                btnNo.classList.replace('bg-slate-800', 'bg-brand-500');
+                btnNo.classList.replace('text-slate-300', 'text-slate-950');
+                btnNo.classList.add('border-brand-500');
+                btnYes.classList.replace('bg-brand-500', 'bg-slate-800');
+                btnYes.classList.replace('text-slate-950', 'text-slate-300');
+                btnYes.classList.remove('border-brand-500');
+            }
+            calculateROI();
+        }
+
+        function calculateROI() {
+            const bill = parseFloat(document.getElementById('input-bill').value);
+            const area = parseFloat(document.getElementById('input-area').value);
+            const tier = document.getElementById('input-tier').value;
+            const category = document.getElementById('input-category').value;
+
+            document.getElementById('val-bill-label').innerText = `R$ ${bill.toLocaleString('pt-BR')}`;
+            document.getElementById('val-area-label').innerText = `${area} m²`;
+
+            // Aplica tarifa base detectada pelo CEP
+            let tarifaKwh = appState.localTarifa;
+            let custoKwpBase = tier === 'premium' ? 4800 : 4200;
+
+            if (category === "comercial") {
+                tarifaKwh = tarifaKwh * 0.90; // Tarifas comerciais têm desconto volumétrico comercial de 10%
+                custoKwpBase *= 0.92; // Desconto de escala comercial (8%)
+            } else if (category === "industrial") {
+                tarifaKwh = tarifaKwh * 0.75; // Desconto industrial de 25% na tarifa de energia reativa/demanda
+                custoKwpBase *= 0.80; // Desconto de escala industrial (20%)
+            } else if (category === "rural") {
+                tarifaKwh = tarifaKwh * 0.80; // Isenção de ICMS / subsídios rurais (20%)
+                custoKwpBase *= 0.95; // Desconto agro (5%)
+            }
+
+            // Exibe a tarifa local utilizada
+            document.getElementById('res-concessionaria').innerText = `Tarifa Regional (${appState.localUF}): R$ ${tarifaKwh.toFixed(3)} /kWh`;
+
+            const kwhConsumo = bill / tarifaKwh;
+            let kwpNecessario = kwhConsumo / (4.8 * 30 * 0.80);
+            const kwpMaximoPorArea = area / 5;
+            
+            if (kwpNecessario > kwpMaximoPorArea) {
+                kwpNecessario = kwpMaximoPorArea;
+            }
+
+            kwpNecessario = Math.round(kwpNecessario * 10) / 10;
+            if (kwpNecessario < 1.0) kwpNecessario = 1.0;
+
+            const paineisNecessarios = Math.round((kwpNecessario * 1000) / 450);
+            let custoTotalEstimado = kwpNecessario * custoKwpBase;
+
+            let batteryCost = 0;
+            if (appState.batteryBackup) {
+                batteryCost = 18900;
+                custoTotalEstimado += batteryCost;
+            }
+
+            // Parâmetros Logísticos Baseados no CEP (Distância de São Paulo Matriz)
+            let uf = appState.localUF || 'SP';
+            let diasDeInstalacao = Math.ceil(kwpNecessario / 2.5);
+            if (diasDeInstalacao < 2) diasDeInstalacao = 2; // Tempo mínimo de instalação de campo
+
+            let logFrete = 0;
+            let logTransporte = 0;
+            let logEstadia = 0;
+
+            const zone0 = ['SP'];
+            const zone1 = ['RJ', 'MG', 'PR', 'MS', 'ES'];
+            const zone2 = ['SC', 'RS', 'DF', 'GO', 'BA', 'AL', 'SE', 'PE', 'PB', 'RN', 'CE'];
+            const zone3 = ['AM', 'PA', 'AC', 'RO', 'RR', 'AP', 'TO', 'MA', 'PI', 'MT'];
+
+            if (zone0.includes(uf)) {
+                logFrete = 350 + (45 * kwpNecessario);
+                logTransporte = 150;
+                logEstadia = 0; // Própria sede em SP, equipe retorna no mesmo dia
+            } else if (zone1.includes(uf)) {
+                logFrete = 750 + (90 * kwpNecessario);
+                logTransporte = 800; // Deslocamento terrestre interestadual
+                logEstadia = 240 * diasDeInstalacao; // Diárias e hospedagem de equipe (2 instaladores)
+            } else if (zone2.includes(uf)) {
+                logFrete = 1450 + (140 * kwpNecessario);
+                logTransporte = 1700; // Deslocamento aéreo regular
+                logEstadia = 300 * diasDeInstalacao;
+            } else { // zone3 (Norte, MT e regiões remotas profunda)
+                logFrete = 2500 + (240 * kwpNecessario);
+                logTransporte = 3200; // Logística balsa/aérea pesada
+                logEstadia = 360 * diasDeInstalacao;
+            }
+
+            const totalLogistica = logFrete + logTransporte + logEstadia;
+            
+            // Adiciona custos logísticos ao investimento total
+            custoTotalEstimado += totalLogistica;
+
+            const precoBaseSemBateria = (custoTotalEstimado - totalLogistica) - batteryCost;
+            const custoPaineis = (precoBaseSemBateria * 0.40);
+            const custoInversores = (precoBaseSemBateria * 0.25);
+            const custoEstruturas = (precoBaseSemBateria * 0.15) + (batteryCost * 0.5);
+            const custoEngenharia = (precoBaseSemBateria * 0.20) + (batteryCost * 0.5);
+
+            let categoryImpactText = "";
+            if (category === "urbano") {
+                categoryImpactText = `<strong>Urbano Residencial (${appState.localUF}):</strong> A concessionária de ${appState.localCidade} cobra uma tarifa de <strong>R$ ${tarifaKwh.toFixed(3)}/kWh</strong>. Com energia solar EcoSolaris, você anula o consumo faturado na faixa mais cara. <span class="text-brand-solar font-semibold">Logística Regional:</span> Custos de frete interestadual e mobilização de viagem para ${appState.localCidade} somam <strong>R$ ${Math.round(totalLogistica).toLocaleString('pt-BR')}</strong> (inclusos no investimento total).`;
+            } else if (category === "comercial") {
+                categoryImpactText = `<strong>Comercial (${appState.localUF}):</strong> Tarifa regional de <strong>R$ ${tarifaKwh.toFixed(3)}/kWh</strong> para comércios de médio porte. <span class="text-brand-solar font-semibold">Logística Regional:</span> Transporte de suprimentos e estadia técnica de engenharia orçados em <strong>R$ ${Math.round(totalLogistica).toLocaleString('pt-BR')}</strong> para ${appState.localCidade}.`;
+            } else if (category === "industrial") {
+                categoryImpactText = `<strong>Industrial (${appState.localUF}):</strong> Tarifa base industrial local de <strong>R$ ${tarifaKwh.toFixed(3)}/kWh</strong>. <span class="text-brand-solar font-semibold">Logística Regional:</span> Mobilização industrial completa e pernoite técnico para ${diasDeInstalacao} dias de execução totalizam <strong>R$ ${Math.round(totalLogistica).toLocaleString('pt-BR')}</strong>.`;
+            } else if (category === "rural") {
+                categoryImpactText = `<strong>Produtor Rural (${appState.localUF}):</strong> Tarifa subsidiada de <strong>R$ ${tarifaKwh.toFixed(3)}/kWh</strong>. <span class="text-brand-solar font-semibold">Logística Regional:</span> Transporte off-road especializado para equipamentos e equipe de campo estipulados em <strong>R$ ${Math.round(totalLogistica).toLocaleString('pt-BR')}</strong>.`;
+            }
+
+            const taxaMinima = bill * 0.12 > 150 ? 150 : Math.max(50, Math.round(bill * 0.12));
+            const novaContaEstimada = Math.round(taxaMinima);
+            const economiaMensal = bill - novaContaEstimada;
+
+            let anosPayback = custoTotalEstimado / (economiaMensal * 12);
+            anosPayback = Math.round(anosPayback * 10) / 10;
+            if (anosPayback < 1.5) anosPayback = 1.5;
+
+            const toneladasCO2 = Math.round((kwpNecessario * 1.2) * 10) / 10;
+            const numArvores = Math.round(toneladasCO2 * 7);
+
+            // Renderiza na tela
+            document.getElementById('res-system-size').innerText = `${kwpNecessario.toLocaleString('pt-BR')} kWp`;
+            document.getElementById('res-panel-count').innerText = `Aprox. ${paineisNecessarios} painéis solares`;
+            document.getElementById('res-total-cost').innerText = `R$ ${Math.round(custoTotalEstimado).toLocaleString('pt-BR')}`;
+            document.getElementById('res-new-bill').innerText = `R$ ${novaContaEstimada.toLocaleString('pt-BR')}`;
+            document.getElementById('res-old-bill').innerText = `R$ ${Math.round(bill).toLocaleString('pt-BR')}`;
+            document.getElementById('res-payback').innerText = `${anosPayback.toLocaleString('pt-BR')} Anos`;
+            document.getElementById('res-co2-offset').innerText = `${toneladasCO2.toLocaleString('pt-BR')} Toneladas de CO₂`;
+            document.getElementById('res-trees').innerText = `${numArvores} árvores`;
+
+            const porcentagemEconomia = Math.round(((bill - novaContaEstimada) / bill) * 100);
+            document.getElementById('res-pct-economy').innerHTML = `<i class="fa-solid fa-caret-down mr-1"></i>Economia de ~${porcentagemEconomia}%`;
+
+            document.getElementById('detail-panels').innerText = `R$ ${Math.round(custoPaineis).toLocaleString('pt-BR')}`;
+            document.getElementById('detail-inverters').innerText = `R$ ${Math.round(custoInversores).toLocaleString('pt-BR')}`;
+            document.getElementById('detail-structures').innerText = `R$ ${Math.round(custoEstruturas).toLocaleString('pt-BR')}`;
+            document.getElementById('detail-engineering').innerText = `R$ ${Math.round(custoEngenharia).toLocaleString('pt-BR')}`;
+            
+            // Renderiza custos de logística adicionais
+            document.getElementById('detail-frete').innerText = `R$ ${Math.round(logFrete + logTransporte).toLocaleString('pt-BR')}`;
+            document.getElementById('detail-estadia').innerText = `R$ ${Math.round(logEstadia).toLocaleString('pt-BR')}`;
+
+            document.getElementById('category-impact-text').innerHTML = categoryImpactText;
+
+            let larguraBarra = (toneladasCO2 / 20) * 100;
+            if (larguraBarra > 100) larguraBarra = 100;
+            document.getElementById('bar-co2').style.width = `${larguraBarra}%`;
+
+            // Comentário adaptado do Solito baseado na tarifa encontrada
+            const solitoComment = document.getElementById('solito-calculator-comment');
+            if (tarifaKwh > 0.85) {
+                solitoComment.innerText = `"Nossa! A tarifa de energia na sua região (${appState.localUF}) é de R$ ${tarifaKwh.toFixed(2)}/kWh, uma das mais caras do Brasil! Investir em solar aqui gerará um ROI de retorno recorde, compensando totalmente a logística regional!"`;
+            } else {
+                solitoComment.innerText = `"Excelente! Identifiquei a tarifa regional de R$ ${tarifaKwh.toFixed(2)}/kWh para ${appState.localCidade}. Com frete e estadia de equipe otimizados em R$ ${Math.round(totalLogistica).toLocaleString('pt-BR')}, seu payback estimado é de apenas ${anosPayback} anos."`;
+            }
+        }
+
+        function submitSimLead() {
+            const emailInput = document.getElementById('sim-contact-email');
+            const email = emailInput.value.trim();
+
+            if (!email || !email.includes('@')) {
+                openCustomModal("Erro na Simulação", "Por favor, insira um e-mail válido para receber o seu relatório em PDF.", true);
+                return;
+            }
+
+            openCustomModal("Proposta Solicitada!", `"Sucesso total! Acabo de enviar o detalhamento técnico do sistema de ${document.getElementById('res-system-size').innerText} adaptado para ${appState.localCidade} - ${appState.localUF} direto para seu e-mail ${email}."`, false);
+            emailInput.value = '';
+        }
+
+        function handleFileSelected(event) {
+            const files = event.target.files;
+            const dropArea = document.getElementById('file-drop-area');
+            const icon = document.getElementById('file-upload-icon');
+            const text = document.getElementById('file-upload-text');
+
+            if (files.length > 0) {
+                const fileName = files[0].name;
+                appState.selectedFileName = fileName;
+                dropArea.classList.add('border-brand-500', 'bg-brand-500/5');
+                icon.className = "fa-solid fa-file-circle-check text-3xl text-brand-500";
+                text.innerHTML = `Currículo selecionado: <strong class="text-white">${fileName}</strong>`;
+            }
+        }
+
+        function submitJobForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('candidate-name').value.trim();
+            const email = document.getElementById('candidate-email').value.trim();
+            const phone = document.getElementById('candidate-phone').value.trim();
+            const position = document.getElementById('candidate-position').value;
+            const bio = document.getElementById('candidate-bio').value.trim();
+            const fileInput = document.getElementById('candidate-file');
+
+            if (!name || !email || !phone || !position || !bio || !fileInput.files.length) {
+                openCustomModal("Campos Incompletos", "Por favor, preencha todos os campos obrigatórios e envie seu currículo.", true);
+                return;
+            }
+
+            openCustomModal("Candidatura Recebida!", `"Olá ${name}! Minha inteligência artificial e a equipe de CS acabam de registrar sua candidatura para a vaga de ${document.getElementById('candidate-position').options[document.getElementById('candidate-position').selectedIndex].text}. Entraremos em contato muito em breve!"`, false);
+            
+            document.getElementById('jobs-form').reset();
+            const dropArea = document.getElementById('file-drop-area');
+            const icon = document.getElementById('file-upload-icon');
+            const text = document.getElementById('file-upload-text');
+            dropArea.classList.remove('border-brand-500', 'bg-brand-500/5');
+            icon.className = "fa-solid fa-cloud-arrow-up text-3xl text-slate-500";
+            text.innerText = "Arraste ou clique para enviar seu arquivo";
+            appState.selectedFileName = '';
+        }
+
+        function openCustomModal(title, message, isError) {
+            const modal = document.getElementById('feedback-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalMsg = document.getElementById('modal-message');
+
+            modalTitle.innerText = title;
+            modalMsg.innerHTML = message;
+
+            if (isError) {
+                modalTitle.className = "text-2xl font-bold text-red-500";
+            } else {
+                modalTitle.className = "text-2xl font-bold text-brand-500";
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('feedback-modal').classList.add('hidden');
+        }
+
+        window.onload = function() {
+            switchTab('home');
+            calculateROI();
+        }
+    </script>
+</body>
+</html>
